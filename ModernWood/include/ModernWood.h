@@ -275,10 +275,10 @@ extern bool configurationReseted;
 #define E4 8    //Input pin E4
 #define E5 9    //Input pin E5
 
-// Array de lectura de Fila
+// Row read pins
 const unsigned int ESwitch[KEYBOARDHEIGHT] = {E0, E1, E2, E3, E4, E5}; 
 
-extern int TiempoDebounce;
+extern int DebounceTime;
 extern bool SwitchState[KEYBOARDHEIGHT][KEYBOARDWIDTH];
 extern bool SwitchLastState[KEYBOARDHEIGHT][KEYBOARDWIDTH];
 extern unsigned long Debounce[KEYBOARDHEIGHT][KEYBOARDWIDTH];
@@ -327,8 +327,8 @@ const String SubMenuConnectionKeys[SizeSubMenuConnection] = {"ENABLE", "PREBLE",
 const String SubMenuConnectionVarType[SizeSubMenuConnection] = {"bool", "bool", "bool", "bleslot"};
 extern int* SubMenuConnectionVar[SizeSubMenuConnection];
 
-enum SubMenuInfoHelp {_DefaultConfig, _EspecialMode, _Info, _Help, _UpdateMode, SizeSubMenuInfoHelp};
-const String SubMenuInfoHelpText[SizeSubMenuInfoHelp] = {"Default Config", "Especial Modes", "Info", "Help", "Update Mode"};
+enum SubMenuInfoHelp {_DefaultConfig, _SpecialMode, _Info, _Help, _UpdateMode, SizeSubMenuInfoHelp};
+const String SubMenuInfoHelpText[SizeSubMenuInfoHelp] = {"Default Config", "Special Modes", "Info", "Help", "Update Mode"};
 const String SubMenuInfoHelpTextES[SizeSubMenuInfoHelp] = {"Config. Defecto", "Modos Especiales", "Info", "Ayuda", "Modo Actualizar"};
 const String SubMenuInfoHelpKeys[SizeSubMenuInfoHelp] = {"DEFCON", "ESPMODE", "KSINFO", "KSHELP", "UPDATE"};
 const String SubMenuInfoHelpVarType[SizeSubMenuInfoHelp] = {"none", "none", "none", "none", "none"};

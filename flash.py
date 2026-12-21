@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Flashea el firmware de ModernWood por USB.
+"""Flashes the ModernWood firmware over USB.
 
-Uso:
-    python3 flash.py                 # firmware recien compilado (o el de ModernWood/bin)
-    python3 flash.py --bin           # fuerza el firmware de ModernWood/bin
-    python3 flash.py ruta/firmware.bin
-    python3 flash.py --restore backup_modernwood.bin   # imagen completa de la flash en 0x0
+Usage:
+    python3 flash.py                 # freshly built firmware (or the one in ModernWood/bin)
+    python3 flash.py --bin           # force the firmware in ModernWood/bin
+    python3 flash.py path/firmware.bin
+    python3 flash.py --restore backup_modernwood.bin   # full flash image at 0x0
 
-Pasos:
-    1. Lanza el script.
-    2. En el teclado: menu Info/Help -> "Update Mode" (o pulsa RESET, el boton mas
-       cercano a la pantalla; el script aprovecha los primeros instantes del arranque).
-    3. El script detecta el puerto, flashea y reinicia el teclado.
+Steps:
+    1. Start the script.
+    2. On the keyboard: Info/Help menu -> "Update Mode" (or press RESET, the button
+       closest to the display; the script uses the first moments of the boot).
+    3. The script finds the port, flashes and restarts the keyboard.
 
-Solo se escribe la aplicacion (0x10000): la configuracion, las teclas y las macros
-guardadas en el teclado se conservan.
+Only the application is written (0x10000): the settings, keys and macros
+stored on the keyboard are kept.
 """
 import argparse
 import os
@@ -32,7 +32,7 @@ try:
     import esptool
     from serial.tools import list_ports
 except ImportError:
-    print("Falta esptool. Instalalo con:\n    pip3 install --user esptool")
+    print("esptool is missing. Install it with:\n    pip3 install --user esptool")
     sys.exit(1)
 
 
@@ -52,7 +52,7 @@ def pick_firmware(args):
 
 
 def find_port():
-    """Puerto serie del ESP32-S3 (solo existe en modo descarga o al principio del arranque)."""
+    """Serial port of the ESP32-S3 (it only exists in download mode or at the start of the boot)."""
     for p in list_ports.comports():
         if p.vid == ESPRESSIF_VID:
             return p.device
@@ -60,7 +60,7 @@ def find_port():
 
 
 def keyboard_running():
-    """True si el teclado ya arranco con el firmware (Linux: lo busca en /sys)."""
+    """True if the keyboard has already booted the firmware (Linux: looks for it in /sys)."""
     base = "/sys/bus/usb/devices"
     if not os.path.isdir(base):
         return None
@@ -89,30 +89,30 @@ def flash(port, firmware, restore, baud):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Flashea el firmware de ModernWood por USB.")
-    parser.add_argument("firmware", nargs="?", help="ruta a un firmware.bin concreto")
-    parser.add_argument("--bin", action="store_true", help="usar ModernWood/bin/firmware.bin")
-    parser.add_argument("--restore", metavar="IMAGEN", help="escribir una copia completa de la flash en 0x0")
-    parser.add_argument("--port", help="puerto serie (por defecto se detecta solo)")
-    parser.add_argument("--timeout", type=int, default=300, help="segundos esperando al teclado (300)")
+    parser = argparse.ArgumentParser(description="Flashes the ModernWood firmware over USB.")
+    parser.add_argument("firmware", nargs="?", help="path to a specific firmware.bin")
+    parser.add_argument("--bin", action="store_true", help="use ModernWood/bin/firmware.bin")
+    parser.add_argument("--restore", metavar="IMAGE", help="write a full flash backup at 0x0")
+    parser.add_argument("--port", help="serial port (auto-detected by default)")
+    parser.add_argument("--timeout", type=int, default=300, help="seconds to wait for the keyboard (300)")
     parser.add_argument("--baud", type=int, default=460800)
     args = parser.parse_args()
 
     firmware = pick_firmware(args)
     if not os.path.exists(firmware):
-        print(f"No existe {firmware}")
+        print(f"{firmware} does not exist")
         sys.exit(1)
 
     if args.restore:
-        print(f"RESTAURAR la flash completa con: {describe(firmware)}")
-        print("Se sobrescribe todo, incluidas configuracion, teclas y macros.")
-        if input("Escribe 'si' para continuar: ").strip().lower() not in ("si", "sí"):
+        print(f"RESTORE the whole flash with: {describe(firmware)}")
+        print("Everything is overwritten, including settings, keys and macros.")
+        if input("Type 'yes' to continue: ").strip().lower() not in ("yes", "y"):
             sys.exit(0)
     else:
         print(f"Firmware: {describe(firmware)}")
 
-    print("\nPon el teclado en 'Update Mode' (Info/Help) o pulsa RESET.")
-    print(f"Esperando al teclado (maximo {args.timeout} s, Ctrl+C para cancelar)...")
+    print("\nPut the keyboard in 'Update Mode' (Info/Help) or press RESET.")
+    print(f"Waiting for the keyboard (up to {args.timeout} s, Ctrl+C to cancel)...")
 
     deadline = time.time() + args.timeout
     attempt = 0
@@ -123,39 +123,39 @@ def main():
                 time.sleep(0.01)
                 continue
             attempt += 1
-            print(f"\n=== Intento {attempt} en {port} ===")
+            print(f"\n=== Attempt {attempt} on {port} ===")
             try:
                 flash(port, firmware, args.restore, args.baud)
                 break
             except SystemExit as e:
                 if e.code in (0, None):
                     break
-                print(f"Ha fallado (codigo {e.code}), reintentando...")
+                print(f"Failed (code {e.code}), retrying...")
             except PermissionError:
-                print(f"Sin permiso para abrir {port}. Anade tu usuario al grupo dialout:\n"
-                      "    sudo usermod -aG dialout $USER   (y cierra sesion)")
+                print(f"No permission to open {port}. Add your user to the dialout group:\n"
+                      "    sudo usermod -aG dialout $USER   (then log out and back in)")
                 sys.exit(1)
-            except Exception as e:  # el puerto desaparece si el teclado se reinicia a mitad
-                print(f"Ha fallado ({type(e).__name__}: {e}), reintentando...")
+            except Exception as e:  # the port disappears if the keyboard restarts halfway
+                print(f"Failed ({type(e).__name__}: {e}), retrying...")
             time.sleep(0.2)
         else:
-            print("\nNo ha aparecido el teclado. Comprueba que el cable USB es de datos,")
-            print("que esta conectado a este PC y vuelve a entrar en 'Update Mode'.")
+            print("\nThe keyboard did not show up. Check that the USB cable carries data,")
+            print("that it is plugged into this PC, and enter 'Update Mode' again.")
             sys.exit(1)
     except KeyboardInterrupt:
-        print("\nCancelado.")
+        print("\nCancelled.")
         sys.exit(1)
 
-    print("\nFLASH OK. Esperando a que arranque el teclado...")
+    print("\nFLASH OK. Waiting for the keyboard to boot...")
     for _ in range(50):
         if keyboard_running():
-            print("El teclado ha arrancado correctamente.")
+            print("The keyboard booted correctly.")
             return
         time.sleep(0.2)
     if keyboard_running() is None:
-        print("Listo. Comprueba que el teclado responde.")
+        print("Done. Check that the keyboard responds.")
     else:
-        print("No veo el teclado todavia. Si la pantalla sigue apagada, pulsa RESET.")
+        print("The keyboard is not visible yet. If the display stays off, press RESET.")
 
 
 if __name__ == "__main__":

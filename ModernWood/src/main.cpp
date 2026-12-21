@@ -97,7 +97,7 @@ void setup()
     tft.fillScreen(TFT_BLACK);
 
     tft.setRotation(3);
-    tft.setFreeFont(&FreeSansBold9pt7b); // Altura de la fuente 12
+    tft.setFreeFont(&FreeSansBold9pt7b); // Font height 12
     tft.setTextColor(TFT_WHITE);
     delay(50);
     analogWrite(BLK_SCREEN, HIGH);

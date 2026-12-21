@@ -10,28 +10,28 @@ const unsigned int KEYBOARDHEIGHT = 6;   //Size of the keyboard in height
 #define KEY_BACKSPACE 8
 #define KEY_TAB 9
 #define KEY_ENTER 10
-#define KEY_ESPACIO 32
-#define KEY_ACENTO 39       // ´ Al lado de la Ñ
-#define KEY_COMA 44         // , Al lado de la M
-#define KEY_APOSTROFE 45    // ' Al lado del Backspace
-#define KEY_PUNTO 46        // . Al lado del SHIFT derecho
-#define KEY_MENOS 47        // - Al lado del Shift derecho
-#define KEY_CERO 48
-#define KEY_UNO 49
-#define KEY_DOS 50
-#define KEY_TRES 51
-#define KEY_CUATRO 52
-#define KEY_CINCO 53
-#define KEY_SEIS 54
-#define KEY_SIETE 55
-#define KEY_OCHO 56
-#define KEY_NUEVE 57
-#define KEY_ENIE 59
-#define KEY_EXCLAMACION 61 // ¡ Al lado del Backspace
-#define KEY_ACENTOAGUDO 91  // ` Al lado de la P
+#define KEY_SPACEBAR 32
+#define KEY_ACUTE_ACCENT 39       // ´ Next to the Ñ
+#define KEY_COMMA 44         // , Next to the M
+#define KEY_APOSTROPHE 45    // ' Next to Backspace
+#define KEY_PERIOD 46        // . Next to right SHIFT
+#define KEY_MINUS 47        // - Next to right Shift
+#define KEY_ZERO 48
+#define KEY_ONE 49
+#define KEY_TWO 50
+#define KEY_THREE 51
+#define KEY_FOUR 52
+#define KEY_FIVE 53
+#define KEY_SIX 54
+#define KEY_SEVEN 55
+#define KEY_EIGHT 56
+#define KEY_NINE 57
+#define KEY_N_TILDE 59
+#define KEY_INV_EXCLAMATION 61 // ¡ Next to Backspace
+#define KEY_GRAVE_ACCENT 91  // ` Next to the P
 #define KEY_CEDILLA 92
-#define KEY_SIGNOMAS 93
-#define KEY_ANGULO 96
+#define KEY_PLUS 93
+#define KEY_ORDINAL 96
 #define KEY_A 97
 #define KEY_B 98
 #define KEY_C 99
@@ -80,7 +80,7 @@ const unsigned int KEYBOARDHEIGHT = 6;   //Size of the keyboard in height
 #define KEY_F11 204
 #define KEY_F12 205
 #define KEY_PRINTSCREEN 206
-#define KEY_BLOQ 207
+#define KEY_SCROLLLOCK 207
 #define KEY_PAUSE 208
 #define KEY_INS 209
 #define KEY_HOME 210
@@ -88,33 +88,33 @@ const unsigned int KEYBOARDHEIGHT = 6;   //Size of the keyboard in height
 #define KEY_DEL 212
 #define KEY_END 213
 #define KEY_PAGEDOWN 214
-#define KEY_FLECHADERECHA 215
-#define KEY_FLECHAIZQUIERDA 216
-#define KEY_FLECHAABAJO 217
-#define KEY_FLECHAARRIBA 218
+#define KEY_RIGHTARROW 215
+#define KEY_LEFTARROW 216
+#define KEY_DOWNARROW 217
+#define KEY_UPARROW 218
 #define KEY_NUMLOCK 219
-#define KEY_DIVISIONPAD 220
-#define KEY_PORPAD 221
-#define KEY_MENOSPAD 222
-#define KEY_SUMAPAD 223
+#define KEY_DIVIDEPAD 220
+#define KEY_MULTIPLYPAD 221
+#define KEY_MINUSPAD 222
+#define KEY_PLUSPAD 223
 #define KEY_ENTERPAD 224
-#define KEY_UNOPAD 225
-#define KEY_DOSPAD 226
-#define KEY_TRESPAD 227
-#define KEY_CUATROPAD 228
-#define KEY_CINCOPAD 229
-#define KEY_SEISPAD 230
-#define KEY_SIETEPAD 231
-#define KEY_OCHOPAD 232
-#define KEY_NUEVEPAD 233
-#define KEY_CEROPAD 234
-#define KEY_PUNTOPAD 235
-#define KEY_MENOSMAYOR 236
+#define KEY_ONEPAD 225
+#define KEY_TWOPAD 226
+#define KEY_THREEPAD 227
+#define KEY_FOURPAD 228
+#define KEY_FIVEPAD 229
+#define KEY_SIXPAD 230
+#define KEY_SEVENPAD 231
+#define KEY_EIGHTPAD 232
+#define KEY_NINEPAD 233
+#define KEY_ZEROPAD 234
+#define KEY_PERIODPAD 235
+#define KEY_LESSGREATER 236
 #define KEY_CONTEXTMENU 237
 
-const unsigned char KEYSKEYBOARD[KEYBOARDHEIGHT][KEYBOARDWIDTH] = {{KEY_ESC,KEY_F1,KEY_F2,KEY_F3,KEY_F4,KEY_F5,KEY_F6,KEY_F7,KEY_F8,KEY_F9,KEY_F10,KEY_F11,KEY_F12,KEY_PRINTSCREEN,KEY_BLOQ,KEY_PAUSE},
-                                                                    {KEY_ANGULO,KEY_UNO,KEY_DOS,KEY_TRES,KEY_CUATRO,KEY_CINCO,KEY_SEIS,KEY_SIETE,KEY_OCHO,KEY_NUEVE,KEY_CERO,KEY_APOSTROFE,KEY_EXCLAMACION,KEY_BACKSPACE,KEY_HOME,KEY_PAGEUP},
-                                                                    {KEY_TAB,KEY_Q,KEY_W,KEY_E,KEY_R,KEY_T,KEY_Y,KEY_U,KEY_I,KEY_O,KEY_P,KEY_ACENTOAGUDO,KEY_SIGNOMAS,KEY_ENTER,KEY_END,KEY_PAGEDOWN},
-                                                                    {KEY_CAPSLOCK,KEY_A,KEY_S,KEY_D,KEY_F,KEY_G,KEY_H,KEY_J,KEY_K,KEY_L,KEY_ENIE,KEY_ACENTO,KEY_CEDILLA,KEY_INS,KEY_NONE,KEY_NONE},
-                                                                    {KEY_LSHIFT,KEY_MENOSMAYOR,KEY_Z,KEY_X,KEY_C,KEY_V,KEY_B,KEY_N,KEY_M,KEY_COMA,KEY_PUNTO,KEY_MENOS,KEY_RSHIFT,KEY_DEL,KEY_FLECHAARRIBA,KEY_NONE},
-                                                                    {KEY_LCONTROL,KEY_WINDOWS,KEY_LALT,KEY_DIVISIONPAD,KEY_PORPAD,KEY_MENOSPAD,KEY_ESPACIO,KEY_SUMAPAD,KEY_RCONTROL,KEY_NUMLOCK,KEY_ALTGR,KEY_NONE,KEY_CONTEXTMENU,KEY_FLECHAIZQUIERDA,KEY_FLECHAABAJO,KEY_FLECHADERECHA}};
+const unsigned char KEYSKEYBOARD[KEYBOARDHEIGHT][KEYBOARDWIDTH] = {{KEY_ESC,KEY_F1,KEY_F2,KEY_F3,KEY_F4,KEY_F5,KEY_F6,KEY_F7,KEY_F8,KEY_F9,KEY_F10,KEY_F11,KEY_F12,KEY_PRINTSCREEN,KEY_SCROLLLOCK,KEY_PAUSE},
+                                                                    {KEY_ORDINAL,KEY_ONE,KEY_TWO,KEY_THREE,KEY_FOUR,KEY_FIVE,KEY_SIX,KEY_SEVEN,KEY_EIGHT,KEY_NINE,KEY_ZERO,KEY_APOSTROPHE,KEY_INV_EXCLAMATION,KEY_BACKSPACE,KEY_HOME,KEY_PAGEUP},
+                                                                    {KEY_TAB,KEY_Q,KEY_W,KEY_E,KEY_R,KEY_T,KEY_Y,KEY_U,KEY_I,KEY_O,KEY_P,KEY_GRAVE_ACCENT,KEY_PLUS,KEY_ENTER,KEY_END,KEY_PAGEDOWN},
+                                                                    {KEY_CAPSLOCK,KEY_A,KEY_S,KEY_D,KEY_F,KEY_G,KEY_H,KEY_J,KEY_K,KEY_L,KEY_N_TILDE,KEY_ACUTE_ACCENT,KEY_CEDILLA,KEY_INS,KEY_NONE,KEY_NONE},
+                                                                    {KEY_LSHIFT,KEY_LESSGREATER,KEY_Z,KEY_X,KEY_C,KEY_V,KEY_B,KEY_N,KEY_M,KEY_COMMA,KEY_PERIOD,KEY_MINUS,KEY_RSHIFT,KEY_DEL,KEY_UPARROW,KEY_NONE},
+                                                                    {KEY_LCONTROL,KEY_WINDOWS,KEY_LALT,KEY_DIVIDEPAD,KEY_MULTIPLYPAD,KEY_MINUSPAD,KEY_SPACEBAR,KEY_PLUSPAD,KEY_RCONTROL,KEY_NUMLOCK,KEY_ALTGR,KEY_NONE,KEY_CONTEXTMENU,KEY_LEFTARROW,KEY_DOWNARROW,KEY_RIGHTARROW}};

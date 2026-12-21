@@ -4,7 +4,7 @@
 #include <Macros.h>
 #include <Configurator.h>
 
-int TiempoDebounce = 8; // Debounce time
+int DebounceTime = 8; // Debounce time
 bool SwitchState[KEYBOARDHEIGHT][KEYBOARDWIDTH] = {false};
 bool SwitchLastState[KEYBOARDHEIGHT][KEYBOARDWIDTH] = {false};
 unsigned long Debounce[KEYBOARDHEIGHT][KEYBOARDWIDTH] = {0};
@@ -21,7 +21,7 @@ bool InSubConfig = false;						  // Check if the user is in the Sub Menu Config 
 
 // ################################################## USER CONFIGURATION (PREFERENCES) ##################################################
 
-int *SubMenuConfigVar[SizeSubMenuConfig] = {&DisplayEnabled, &KeyboardEnabled, &TiempoDebounce, &LanguageMenu};
+int *SubMenuConfigVar[SizeSubMenuConfig] = {&DisplayEnabled, &KeyboardEnabled, &DebounceTime, &LanguageMenu};
 int *SubMenuBrightnessVar[SizeSubMenuBrightness] = {&LedsBrightness, &DisplayBrightness};
 int *SubMenuLedsVar[SizeSubMenuLeds] = {&LedsActive, &LedsColor.color, &LedsMode, &LedsSpeed};
 int *SubMenuEnergyVar[SizeSubMenuEnergy] = {&BatteryEnabled, &EnergySaveMode};
@@ -998,7 +998,7 @@ void WorkingModeKeyboard(TFT_eSPI &tft, BleKeyboard &bleKeyboard, USBHIDKeyboard
 			bool pressed = !digitalRead(ESwitch[k]);
 			SwitchState[k][i] = pressed;
 
-			if (pressed == SwitchLastState[k][i] || (millis() - Debounce[k][i]) <= (unsigned long)TiempoDebounce)
+			if (pressed == SwitchLastState[k][i] || (millis() - Debounce[k][i]) <= (unsigned long)DebounceTime)
 			{
 				continue;
 			}
@@ -1084,13 +1084,13 @@ void WorkingModeDisplay(TFT_eSPI &tft, BleKeyboard &bleKeyboard, USBHIDKeyboard 
 			}
 
 			SwicthFastState = !(digitalRead(ESwitch[k]));
-			if (SwicthFastState && !KeysPressedConfigLast[auxindex] && (millis() - KeysPressedConfigDebounce[auxindex]) > TiempoDebounce)
+			if (SwicthFastState && !KeysPressedConfigLast[auxindex] && (millis() - KeysPressedConfigDebounce[auxindex]) > DebounceTime)
 			{
 				KeysPressedConfigDebounce[auxindex] = millis();
 				KeysPressedConfigLast[auxindex] = SwicthFastState;
 				MenuPressed[auxindex] = true;
 			}
-			else if (!SwicthFastState && KeysPressedConfigLast[auxindex] && (millis() - KeysPressedConfigDebounce[auxindex]) > TiempoDebounce)
+			else if (!SwicthFastState && KeysPressedConfigLast[auxindex] && (millis() - KeysPressedConfigDebounce[auxindex]) > DebounceTime)
 			{
 				KeysPressedConfigDebounce[auxindex] = millis();
 				KeysPressedConfigLast[auxindex] = SwicthFastState;
@@ -1103,13 +1103,13 @@ void WorkingModeDisplay(TFT_eSPI &tft, BleKeyboard &bleKeyboard, USBHIDKeyboard 
 	// Enter key
 	selectColumn(KeyMenuEnterCol);
 	SwicthFastState = !(digitalRead(ESwitch[KeyMenuEnterRow]));
-	if (SwicthFastState && !KeysPressedConfigLast[ArrEnter] && (millis() - KeysPressedConfigDebounce[ArrEnter]) > TiempoDebounce)
+	if (SwicthFastState && !KeysPressedConfigLast[ArrEnter] && (millis() - KeysPressedConfigDebounce[ArrEnter]) > DebounceTime)
 	{
 		KeysPressedConfigDebounce[ArrEnter] = millis();
 		KeysPressedConfigLast[ArrEnter] = SwicthFastState;
 		MenuPressed[ArrEnter] = true;
 	}
-	else if (!SwicthFastState && KeysPressedConfigLast[ArrEnter] && (millis() - KeysPressedConfigDebounce[ArrEnter]) > TiempoDebounce)
+	else if (!SwicthFastState && KeysPressedConfigLast[ArrEnter] && (millis() - KeysPressedConfigDebounce[ArrEnter]) > DebounceTime)
 	{
 		KeysPressedConfigDebounce[ArrEnter] = millis();
 		KeysPressedConfigLast[ArrEnter] = SwicthFastState;
@@ -1120,13 +1120,13 @@ void WorkingModeDisplay(TFT_eSPI &tft, BleKeyboard &bleKeyboard, USBHIDKeyboard 
 	// ESC key
 	selectColumn(KeyMenuEscCol);
 	SwicthFastState = !(digitalRead(ESwitch[KeyMenuEscRow]));
-	if (SwicthFastState && !KeysPressedConfigLast[ArrEsc] && (millis() - KeysPressedConfigDebounce[ArrEsc]) > TiempoDebounce)
+	if (SwicthFastState && !KeysPressedConfigLast[ArrEsc] && (millis() - KeysPressedConfigDebounce[ArrEsc]) > DebounceTime)
 	{
 		KeysPressedConfigDebounce[ArrEsc] = millis();
 		KeysPressedConfigLast[ArrEsc] = SwicthFastState;
 		MenuPressed[ArrEsc] = true;
 	}
-	else if (!SwicthFastState && KeysPressedConfigLast[ArrEsc] && (millis() - KeysPressedConfigDebounce[ArrEsc]) > TiempoDebounce)
+	else if (!SwicthFastState && KeysPressedConfigLast[ArrEsc] && (millis() - KeysPressedConfigDebounce[ArrEsc]) > DebounceTime)
 	{
 		KeysPressedConfigDebounce[ArrEsc] = millis();
 		KeysPressedConfigLast[ArrEsc] = SwicthFastState;
@@ -1734,11 +1734,11 @@ void rainbowEffect(Adafruit_NeoPixel &leds)
 	static unsigned long lastUpdate = 0;
 	unsigned long now = millis();
 	float hueStep = 1.0 / NUMBER_OF_LEDS;
-	float speed = LedsSpeed / 50000.0;		   // Ajusta la velocidad
-	float brightness = LedsBrightness / 100.0; // Ajusta el brillo
+	float speed = LedsSpeed / 50000.0;		   // Adjust the speed
+	float brightness = LedsBrightness / 100.0; // Adjust the brightness
 
 	if (now - lastUpdate > 20)
-	{ // Actualizar cada 20ms
+	{ // Update every 20ms
 		lastUpdate = now;
 		for (int i = 0; i < leds.numPixels(); i++)
 		{

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -84,66 +84,66 @@
 </head>
 <body>
 <header>
-  <h1>ModernWood · Configurador</h1>
-  <button id="connect" class="primary">Conectar teclado</button>
-  <span id="status">Sin conectar</span>
+  <h1>ModernWood · Configurator</h1>
+  <button id="connect" class="primary">Connect keyboard</button>
+  <span id="status">Not connected</span>
 </header>
 
 <main>
   <div id="help"></div>
 
   <nav>
-    <button data-tab="keys" class="active">Teclas</button>
-    <button data-tab="layer">Ctrl dcho</button>
+    <button data-tab="keys" class="active">Keys</button>
+    <button data-tab="layer">Right Ctrl</button>
     <button data-tab="macros">Macros</button>
-    <button data-tab="settings">Ajustes</button>
+    <button data-tab="settings">Settings</button>
   </nav>
 
   <section id="tab-keys" class="active">
-    <p class="hint">Pulsa una tecla y elige qué envía. Los cambios se aplican y se guardan en el teclado al momento. Las teclas con ⇄ (números, Intro y punto del teclado numérico) están conectadas a la tecla equivalente del bloque principal y cambian a la vez.</p>
+    <p class="hint">Click a key and choose what it sends. Changes are applied and saved to the keyboard immediately. Keys marked ⇄ (numpad numbers, Enter and period) are wired to the matching key of the main block and change together.</p>
     <div class="board-wrap"><div class="board" id="board-keys"></div></div>
     <div class="editor" id="editor-keys">
-      <span id="editor-keys-label">Selecciona una tecla</span>
+      <span id="editor-keys-label">Select a key</span>
       <select id="select-key" disabled></select>
-      <button id="reset-maps">Restaurar teclas y capa por defecto</button>
+      <button id="reset-maps">Restore default keys and layer</button>
     </div>
   </section>
 
   <section id="tab-layer">
-    <p class="hint">Acciones al mantener <b>Ctrl derecho</b> y pulsar otra tecla. Abajo de cada casilla se ve la tecla normal de esa posición.</p>
+    <p class="hint">Actions when holding <b>Right Ctrl</b> and pressing another key. Under each cell you can see the normal key at that position.</p>
     <div class="board-wrap"><div class="board" id="board-layer"></div></div>
     <div class="editor">
-      <span id="editor-layer-label">Selecciona una tecla</span>
+      <span id="editor-layer-label">Select a key</span>
       <select id="select-action" disabled></select>
     </div>
   </section>
 
   <section id="tab-macros">
-    <p class="hint">Cada macro es una lista de pulsaciones (↓) y liberaciones (↑). Se reproducen con Ctrl dcho + ImpPant / Bloq Despl / Pausa (macros 1 / 2 / 3), o la tecla que les asignes en la capa.</p>
+    <p class="hint">Each macro is a list of key presses (↓) and releases (↑). They are played back with Right Ctrl + PrtSc / ScrLk / Pause (macros 1 / 2 / 3), or with the key you assign to them in the layer.</p>
     <div class="macro-tabs" id="macro-tabs"></div>
     <div class="events" id="events"></div>
     <div class="row">
       <span class="note" id="macro-count"></span>
     </div>
     <div class="row">
-      <input id="macro-text" placeholder="Texto (letras, números y espacios)" style="flex:1;min-width:220px;padding:7px 9px;border-radius:7px;border:1px solid var(--line);background:var(--key);color:var(--text);font:inherit">
-      <button id="add-text">Añadir texto</button>
+      <input id="macro-text" placeholder="Text (letters, numbers and spaces)" style="flex:1;min-width:220px;padding:7px 9px;border-radius:7px;border:1px solid var(--line);background:var(--key);color:var(--text);font:inherit">
+      <button id="add-text">Add text</button>
     </div>
     <div class="row">
       <select id="combo-mod"></select>
       <span>+</span>
       <select id="combo-key"></select>
-      <button id="add-combo">Añadir tecla / combinación</button>
+      <button id="add-combo">Add key / combination</button>
     </div>
     <div class="row">
-      <button id="undo-event">Quitar última</button>
-      <button id="clear-macro">Vaciar</button>
-      <button id="save-macro" class="primary">Guardar macro en el teclado</button>
+      <button id="undo-event">Remove last</button>
+      <button id="clear-macro">Clear</button>
+      <button id="save-macro" class="primary">Save macro to keyboard</button>
     </div>
   </section>
 
   <section id="tab-settings">
-    <p class="hint">Los mismos ajustes que el menú de la pantalla. Se aplican y se guardan al momento.</p>
+    <p class="hint">The same settings as the on-screen menu. They are applied and saved immediately.</p>
     <div class="settings" id="settings"></div>
   </section>
 </main>
@@ -153,61 +153,61 @@
 
 // ------------------------------------------------------------------ Key codes (Keys.h)
 const KEYS = [
-  [0, "—", "Ninguna"],
+  [0, "—", "None"],
   [177, "Esc"], ...Array.from({length: 12}, (_, i) => [194 + i, "F" + (i + 1)]),
   ...Array.from({length: 12}, (_, i) => [240 + i, "F" + (i + 13)]),
-  [206, "ImpPant"], [207, "Bloq Despl"], [208, "Pausa"],
+  [206, "PrtSc"], [207, "ScrLk"], [208, "Pause"],
   [96, "º"], ...Array.from({length: 9}, (_, i) => [49 + i, String(i + 1)]), [48, "0"],
-  [45, "'"], [61, "¡"], [8, "Retroceso"], [9, "Tab"],
+  [45, "'"], [61, "¡"], [8, "Backspace"], [9, "Tab"],
   ..."QWERTYUIOP".split("").map(c => [c.toLowerCase().charCodeAt(0), c]),
-  [91, "`"], [93, "+"], [10, "Intro"], [193, "Bloq Mayús"],
+  [91, "`"], [93, "+"], [10, "Enter"], [193, "Caps Lock"],
   ..."ASDFGHJKL".split("").map(c => [c.toLowerCase().charCodeAt(0), c]),
   [59, "Ñ"], [39, "´"], [92, "Ç"], [236, "<"],
   ..."ZXCVBNM".split("").map(c => [c.toLowerCase().charCodeAt(0), c]),
-  [44, ","], [46, "."], [47, "-"], [32, "Espacio"],
-  [128, "Ctrl izq"], [129, "Shift izq"], [130, "Alt"], [131, "Win"],
-  [132, "Ctrl dcho"], [133, "Shift dcho"], [134, "AltGr"], [237, "Menú"],
-  [209, "Insert"], [212, "Supr"], [210, "Inicio"], [213, "Fin"], [211, "RePág"], [214, "AvPág"],
+  [44, ","], [46, "."], [47, "-"], [32, "Space"],
+  [128, "L Ctrl"], [129, "L Shift"], [130, "Alt"], [131, "Win"],
+  [132, "R Ctrl"], [133, "R Shift"], [134, "AltGr"], [237, "Menu"],
+  [209, "Insert"], [212, "Del"], [210, "Home"], [213, "End"], [211, "PgUp"], [214, "PgDn"],
   [218, "↑"], [217, "↓"], [216, "←"], [215, "→"],
-  [219, "Bloq Num"], [220, "/ num"], [221, "* num"], [222, "- num"], [223, "+ num"], [224, "Intro num"],
-  ...Array.from({length: 9}, (_, i) => [225 + i, (i + 1) + " num"]), [234, "0 num"], [235, ". num"],
+  [219, "Num Lock"], [220, "Num /"], [221, "Num *"], [222, "Num -"], [223, "Num +"], [224, "Num Enter"],
+  ...Array.from({length: 9}, (_, i) => [225 + i, "Num " + (i + 1)]), [234, "Num 0"], [235, "Num ."],
 ];
 const KEY_NAME = new Map(KEYS.map(([c, n]) => [c, n]));
-const keyName = c => KEY_NAME.get(c) ?? ("Código " + c);
+const keyName = c => KEY_NAME.get(c) ?? ("Code " + c);
 const MODIFIERS = [128, 129, 130, 131, 132, 133, 134];
 
 // ------------------------------------------------------------------ Layer actions (Layer.h / MediaKeys.h)
 const ACTIONS = [
-  [0, "Nada"],
-  [1, "Play / Pausa"], [2, "Stop"], [3, "Pista anterior"], [4, "Pista siguiente"],
-  [5, "Silenciar"], [6, "Volumen -"], [7, "Volumen +"], [8, "Calculadora"], [9, "Correo"],
-  [10, "Navegador"], [11, "Mi PC"], [12, "Buscar"], [13, "Web atrás"], [14, "Web parar"],
-  [15, "Favoritos"], [16, "Reproductor"],
-  [0x40, "Grabar macro"], [0x41, "Macro 1"], [0x42, "Macro 2"], [0x43, "Macro 3"],
+  [0, "None"],
+  [1, "Play / Pause"], [2, "Stop"], [3, "Previous track"], [4, "Next track"],
+  [5, "Mute"], [6, "Volume -"], [7, "Volume +"], [8, "Calculator"], [9, "Mail"],
+  [10, "Browser"], [11, "My PC"], [12, "Search"], [13, "Web back"], [14, "Web stop"],
+  [15, "Bookmarks"], [16, "Media player"],
+  [0x40, "Record macro"], [0x41, "Macro 1"], [0x42, "Macro 2"], [0x43, "Macro 3"],
 ];
 const ACTION_NAME = new Map(ACTIONS);
 // Short names that fit in a 1u key
 const ACTION_SHORT = new Map([
-  [1, "Play/ Pausa"], [2, "Stop"], [3, "Anterior"], [4, "Siguiente"], [5, "Silencio"], [6, "Vol −"], [7, "Vol +"],
-  [8, "Calc."], [9, "Correo"], [10, "Web"], [11, "Mi PC"], [12, "Buscar"], [13, "Atrás"], [14, "Parar"],
-  [15, "Favs"], [16, "Reprod."], [0x40, "Grabar"], [0x41, "Macro 1"], [0x42, "Macro 2"], [0x43, "Macro 3"],
+  [1, "Play/ Pause"], [2, "Stop"], [3, "Prev"], [4, "Next"], [5, "Mute"], [6, "Vol −"], [7, "Vol +"],
+  [8, "Calc."], [9, "Mail"], [10, "Web"], [11, "My PC"], [12, "Search"], [13, "Back"], [14, "Stop"],
+  [15, "Favs"], [16, "Player"], [0x40, "Record"], [0x41, "Macro 1"], [0x42, "Macro 2"], [0x43, "Macro 3"],
 ]);
 
 // ------------------------------------------------------------------ Settings (ModernWood.h menus)
 const MENUS = [
-  ["Configuración", ["Activar pantalla", "Activar teclado", "Rebote (ms)", "Idioma"]],
-  ["Brillo", ["Brillo LEDs", "Brillo pantalla"]],
-  ["LEDs", ["Activar LEDs", "Color LEDs", "Modo LEDs", "Velocidad LEDs"]],
-  ["Energía", ["Activar batería", "Ahorro de energía"]],
-  ["Conexión", ["Activar Bluetooth", "Preferir Bluetooth", "Preferir USB", "Dispositivo Bluetooth"]],
+  ["Configuration", ["Enable display", "Enable keyboard", "Debounce (ms)", "Language"]],
+  ["Brightness", ["LED brightness", "Display brightness"]],
+  ["LEDs", ["Enable LEDs", "LED color", "LED mode", "LED speed"]],
+  ["Power", ["Enable battery", "Energy saving"]],
+  ["Connection", ["Enable Bluetooth", "Prefer Bluetooth", "Prefer USB", "Bluetooth device"]],
 ];
-const LED_MODES = ["Color", "Blanco", "Arcoíris", "Reactivo", "Respirar", "Batería"];
+const LED_MODES = ["Color", "White", "Rainbow", "Reactive", "Breathing", "Battery"];
 const T = {NONE: 0, BOOL: 1, INT: 2, RGB: 3, LEDMODE: 4, LANGUAGE: 5, BLESLOT: 6};
 
 // ------------------------------------------------------------------ Protocol (Configurator.h)
 const REPORT_ID = 6, SIZE = 63, MAGIC = 0x4D;
 const CMD = {HELLO: 1, GET_ROW: 2, SET_ROW: 3, RESET_MAPS: 4, GET_MACRO: 5, SET_MACRO: 6, GET_MENU: 7, SET_SETTING: 8};
-const STATUS_TEXT = {1: "error", 2: "solo se puede cambiar desde el menú del teclado", 3: "comando desconocido"};
+const STATUS_TEXT = {1: "error", 2: "can only be changed from the keyboard menu", 3: "unknown command"};
 
 let device = null, info = null;
 let pending = null;
@@ -225,7 +225,7 @@ function setStatus(text, cls = "") {
 function request(cmd, args = []) {
   // One request at a time: the keyboard answers each packet with one packet
   const run = async () => {
-    if (!device) throw new Error("Teclado no conectado");
+    if (!device) throw new Error("Keyboard not connected");
     for (let attempt = 0; attempt < 3; attempt++) {
       const data = new Uint8Array(SIZE);
       data[0] = MAGIC; data[1] = cmd; data.set(args, 2);
@@ -267,7 +267,7 @@ async function connect() {
   const help = document.getElementById("help");
   help.classList.remove("show");
   if (!("hid" in navigator)) {
-    showHelp("Este navegador no tiene WebHID. Abre esta página en <b>Chrome</b> o <b>Edge</b> (escritorio).");
+    showHelp("This browser does not support WebHID. Open this page in <b>Chrome</b> or <b>Edge</b> (desktop).");
     return;
   }
   try {
@@ -276,15 +276,15 @@ async function connect() {
     device = found[0];
     if (!device.opened) await device.open();
     device.addEventListener("inputreport", onInput);
-    setStatus("Leyendo el teclado…");
+    setStatus("Reading the keyboard…");
     await loadAll();
-    setStatus("Conectado · firmware " + info.version, "ok");
-    document.getElementById("connect").textContent = "Reconectar";
+    setStatus("Connected · firmware " + info.version, "ok");
+    document.getElementById("connect").textContent = "Reconnect";
   } catch (e) {
     device = null;
-    setStatus("No se pudo conectar: " + e.message, "err");
+    setStatus("Could not connect: " + e.message, "err");
     if (/open|access|permission|NotAllowed|Failed to open/i.test(e.message + e.name)) {
-      showHelp(`<b>En Linux</b> Chrome necesita permiso para abrir el teclado. Ejecuta una vez esto en una terminal y vuelve a conectar el cable:
+      showHelp(`<b>On Linux</b> Chrome needs permission to open the keyboard. Run this once in a terminal, then unplug and plug the cable back in:
 <pre>echo 'KERNEL=="hidraw*", ATTRS{idVendor}=="303a", MODE="0660", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/99-modernwood-hid.rules && sudo udevadm control --reload-rules && sudo udevadm trigger</pre>`);
     }
   }
@@ -297,7 +297,7 @@ function showHelp(html) {
 }
 
 navigator.hid?.addEventListener("disconnect", e => {
-  if (e.device === device) { device = null; setStatus("Teclado desconectado", "err"); }
+  if (e.device === device) { device = null; setStatus("Keyboard disconnected", "err"); }
 });
 
 async function loadAll() {
@@ -393,18 +393,18 @@ function renderBoard(board, labelFor, selected, onSelect) {
     el.style.height = (k.h * unit - gap) + "px";
     if (k.fixed === "screen") {
       el.className = "key screen";
-      el.textContent = "ESP32 · pantalla";
+      el.textContent = "ESP32 · display";
     } else if (k.fixed === "fn") {
       el.className = "key fixed";
-      el.innerHTML = "FN<small>pantalla</small>";
-      el.title = "La tecla FN va por su propio pin y siempre abre el menú de la pantalla";
+      el.innerHTML = "FN<small>display</small>";
+      el.title = "The FN key has its own pin and always opens the display menu";
     } else {
       const [r, c] = k.pos;
       const {html, empty, action} = labelFor(r, c);
       el.className = "key" + (empty ? " none" : "") + (action ? " action" : "") + (k.linked ? " linked" : "")
         + (selected && selected[0] === r && selected[1] === c ? " selected" : "");
       el.innerHTML = html;
-      el.title = k.linked ? "Conectada con la misma tecla del bloque principal" : `Matriz: fila ${r + 1}, columna ${c + 1}`;
+      el.title = k.linked ? "Linked to the same key of the main block" : `Matrix: row ${r + 1}, column ${c + 1}`;
       el.onclick = () => onSelect([r, c]);
     }
     board.appendChild(el);
@@ -420,7 +420,7 @@ function renderBoards() {
   renderBoard(document.getElementById("board-layer"),
     (r, c) => {
       const action = layer[r][c];
-      const name = action ? (ACTION_SHORT.get(action) ?? ACTION_NAME.get(action) ?? "Acción " + action) : "";
+      const name = action ? (ACTION_SHORT.get(action) ?? ACTION_NAME.get(action) ?? "Action " + action) : "";
       return {html: `${esc(name)}<small>${esc(keyName(keymap[r][c]))}</small>`, empty: !action, action: !!action};
     },
     selLayer, pos => { selLayer = pos; renderBoards(); openLayerEditor(); });
@@ -440,7 +440,7 @@ function fillSelect(select, items, value) {
 
 function openKeyEditor() {
   const [r, c] = selKey;
-  document.getElementById("editor-keys-label").textContent = `Posición ${r + 1}·${c + 1}: envía`;
+  document.getElementById("editor-keys-label").textContent = `Position ${r + 1}·${c + 1}: sends`;
   const sel = document.getElementById("select-key");
   sel.disabled = false;
   fillSelect(sel, KEYS.map(([v, n, d]) => [v, d || n]), keymap[r][c]);
@@ -448,7 +448,7 @@ function openKeyEditor() {
 
 function openLayerEditor() {
   const [r, c] = selLayer;
-  document.getElementById("editor-layer-label").textContent = `Ctrl dcho + ${keyName(keymap[r][c])}:`;
+  document.getElementById("editor-layer-label").textContent = `Right Ctrl + ${keyName(keymap[r][c])}:`;
   const sel = document.getElementById("select-action");
   sel.disabled = false;
   fillSelect(sel, ACTIONS, layer[r][c]);
@@ -462,7 +462,7 @@ document.getElementById("select-key").onchange = async e => {
   if (!selKey) return;
   const [r, c] = selKey, old = keymap[r][c];
   keymap[r][c] = Number(e.target.value);
-  try { await writeRow(0, r); setStatus("Tecla guardada", "ok"); }
+  try { await writeRow(0, r); setStatus("Key saved", "ok"); }
   catch (err) { keymap[r][c] = old; setStatus("Error: " + err.message, "err"); }
   renderBoards();
 };
@@ -471,13 +471,13 @@ document.getElementById("select-action").onchange = async e => {
   if (!selLayer) return;
   const [r, c] = selLayer, old = layer[r][c];
   layer[r][c] = Number(e.target.value);
-  try { await writeRow(1, r); setStatus("Acción guardada", "ok"); }
+  try { await writeRow(1, r); setStatus("Action saved", "ok"); }
   catch (err) { layer[r][c] = old; setStatus("Error: " + err.message, "err"); }
   renderBoards();
 };
 
 document.getElementById("reset-maps").onclick = async () => {
-  if (!device || !confirm("¿Volver a la distribución y la capa de Ctrl dcho de fábrica? (las macros se mantienen)")) return;
+  if (!device || !confirm("Restore the factory layout and Right Ctrl layer? (macros are kept)")) return;
   try {
     await request(CMD.RESET_MAPS);
     for (let r = 0; r < info.rows; r++) {
@@ -486,7 +486,7 @@ document.getElementById("reset-maps").onclick = async () => {
     }
     selKey = selLayer = null;
     renderBoards();
-    setStatus("Teclas restauradas", "ok");
+    setStatus("Keys restored", "ok");
   } catch (err) { setStatus("Error: " + err.message, "err"); }
 };
 
@@ -530,7 +530,7 @@ function renderMacro() {
   const box = document.getElementById("events");
   box.innerHTML = "";
   const events = macros[currentMacro];
-  if (!events.length) box.innerHTML = '<span class="note">Vacía</span>';
+  if (!events.length) box.innerHTML = '<span class="note">Empty</span>';
   for (const e of events) {
     const chip = document.createElement("span");
     chip.className = "chip " + (e.down ? "down" : "up");
@@ -538,13 +538,13 @@ function renderMacro() {
     box.appendChild(chip);
   }
   const max = info ? info.macroMax : 128;
-  document.getElementById("macro-count").textContent = `${events.length} / ${max} eventos`;
+  document.getElementById("macro-count").textContent = `${events.length} / ${max} events`;
 }
 
 function pushEvents(list) {
   const max = info ? info.macroMax : 128;
   const events = macros[currentMacro];
-  if (events.length + list.length > max) { setStatus(`La macro no puede tener más de ${max} eventos`, "err"); return; }
+  if (events.length + list.length > max) { setStatus(`A macro cannot have more than ${max} events`, "err"); return; }
   events.push(...list);
   renderMacro();
 }
@@ -564,7 +564,7 @@ document.getElementById("add-text").onclick = () => {
   input.value = "";
 };
 
-fillSelect(document.getElementById("combo-mod"), [[0, "(sin modificador)"], ...MODIFIERS.map(m => [m, keyName(m)])], 0);
+fillSelect(document.getElementById("combo-mod"), [[0, "(no modifier)"], ...MODIFIERS.map(m => [m, keyName(m)])], 0);
 fillSelect(document.getElementById("combo-key"), KEYS.filter(([c]) => c && !MODIFIERS.includes(c)).map(([v, n]) => [v, n]), 10);
 
 document.getElementById("add-combo").onclick = () => {
@@ -580,7 +580,7 @@ document.getElementById("save-macro").onclick = async () => {
     await writeMacro(currentMacro, macros[currentMacro]);
     macros[currentMacro] = await readMacro(currentMacro);
     renderMacro();
-    setStatus(`Macro ${currentMacro + 1} guardada`, "ok");
+    setStatus(`Macro ${currentMacro + 1} saved`, "ok");
   } catch (err) { setStatus("Error: " + err.message, "err"); }
 };
 
@@ -616,7 +616,7 @@ function settingControl(menu, option, type, value) {
   const row = document.createElement("label");
   row.className = "setting";
   const name = document.createElement("span");
-  name.textContent = MENUS[menu][1][option] ?? `Opción ${option + 1}`;
+  name.textContent = MENUS[menu][1][option] ?? `Option ${option + 1}`;
   row.appendChild(name);
   const right = document.createElement("span");
   right.style.display = "flex"; right.style.alignItems = "center"; right.style.gap = "8px";
@@ -625,7 +625,7 @@ function settingControl(menu, option, type, value) {
   const send = async (v, el) => {
     try {
       const resp = await request(CMD.SET_SETTING, [menu, option, ...le32(v)]);
-      setStatus(`${name.textContent}: guardado`, "ok");
+      setStatus(`${name.textContent}: saved`, "ok");
       return i32(resp, 3);
     } catch (err) {
       setStatus(`${name.textContent}: ${err.message}`, "err");
@@ -642,7 +642,7 @@ function settingControl(menu, option, type, value) {
     // Bluetooth is only switched on/off from the keyboard menu (it is never stored)
     if (menu === 4 && option === 0) {
       input.disabled = true;
-      const n = document.createElement("span"); n.className = "note"; n.textContent = "solo desde el teclado";
+      const n = document.createElement("span"); n.className = "note"; n.textContent = "only from the keyboard";
       right.appendChild(n);
     }
   } else if (type === T.INT) {
@@ -659,7 +659,7 @@ function settingControl(menu, option, type, value) {
   } else {
     input = document.createElement("select");
     const items = type === T.LEDMODE ? LED_MODES.map((n, i) => [i, n])
-                : type === T.LANGUAGE ? [[0, "Inglés"], [1, "Español"]]
+                : type === T.LANGUAGE ? [[0, "English"], [1, "Spanish"]]
                 : type === T.BLESLOT ? [[0, "1"], [1, "2"], [2, "3"]]
                 : [[value, String(value)]];
     fillSelect(input, items, value);
@@ -691,9 +691,9 @@ navigator.hid?.getDevices().then(async list => {
     if (!device.opened) await device.open();
     device.addEventListener("inputreport", onInput);
     await loadAll();
-    setStatus("Conectado · firmware " + info.version, "ok");
-    document.getElementById("connect").textContent = "Reconectar";
-  } catch (e) { device = null; setStatus("Sin conectar"); renderMacro(); }
+    setStatus("Connected · firmware " + info.version, "ok");
+    document.getElementById("connect").textContent = "Reconnect";
+  } catch (e) { device = null; setStatus("Not connected"); renderMacro(); }
 });
 if (!("hid" in navigator)) renderMacro();
 </script>

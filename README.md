@@ -1,53 +1,55 @@
-# ModernWood keyboard ![Generic badge](https://img.shields.io/badge/Version-1.1-brightgreen.svg) ![Generic badge](https://img.shields.io/github/last-commit/Electroner/ModernWood)
+# ModernWood keyboard ![Generic badge](https://img.shields.io/badge/Version-1.1-brightgreen.svg) ![Generic badge](https://img.shields.io/github/last-commit/pjtys/ModernWood)
+
+> **Note:** this repository is a fork of [Electroner/ModernWood](https://github.com/Electroner/ModernWood), translated into English. All the design and code credit goes to the original author, [Electroner](https://github.com/Electroner). For the original Spanish version and the latest upstream changes, see the [original repository](https://github.com/Electroner/ModernWood).
 
 
-En este repositorio encontrarás desde los datasheet de cada parte que he usado hasta los archivos originales del AutoCAD, con todos los archivos descargados deberías ser capaz de poder crear y manufacturar este teclado sin ningún problema.
+In this repository you will find everything from the datasheet of each part I have used to the original AutoCAD files. With all the files downloaded you should be able to build and manufacture this keyboard without any problem.
 
-Este teclado usa un ESP32-S3 como controlador y un decodificador/Demultiplexor 74HC154D 4-a-16, Suficiente para conseguir un tiempo de polling igual o superior a los mejores teclados comerciales actuales (20kHz). Pruebas realizadas con el código actual. Además se ha decidido "prescindir" de un teclado numérico real, y lo que se ha hecho es conectar los números del numpad a los números de la parte superior del teclado, por lo que las teclas tanto del numpad como los de la parte superior son los mismos, al igual con el intro y "." (Ver Esquemática).
+This keyboard uses an ESP32-S3 as its controller and a 74HC154D 4-to-16 decoder/demultiplexer, which is enough to reach a polling rate equal to or higher than the best commercial keyboards available today (20kHz). Tests were done with the current code. It was also decided to "do without" a real numeric keypad: the numpad numbers are wired to the numbers at the top of the keyboard, so the numpad keys and the top-row keys are the same, and likewise for Enter and "." (see the schematic).
 
-Para el cuerpo del teclado se ha optado por omitir de forma completa el Plate o panel superior, ya que dificulta el mantenimiento y el montaje. Se ha optado solo por poner una ventana de metacrilato en la parte de la electrónica para cubrirla de forma semicompleja y protegerla de golpes. La base del teclado es de madera. Esta será la que más guste al usuario, aunque se recomiendan jatoba, sucupira o mansonia.
+For the keyboard body, the plate (top panel) has been left out completely, since it makes maintenance and assembly harder. Instead there is only an acrylic window over the electronics, to cover them partially and protect them from knocks. The base of the keyboard is made of wood. Any wood the user likes will do, although jatoba, sucupira or mansonia are recommended.
 
-Este además dispone de una pantalla donde se encontraran todas las configuraciones del teclado, además de la opción para habilitar o deshabilitar el funcionamiento por bluetooth.
+It also has a display that holds all the keyboard settings, including the option to enable or disable Bluetooth operation.
 
-## Imagenes
+## Images
 
-![TECLADO](https://github.com/Electroner/ModernWood/blob/main/Images/ModernLogo.png)
-
----------------------------------------------------------------------------------------------
-
-![01](https://raw.githubusercontent.com/Electroner/ModernWood/main/Images/Product/01.jpg)
-
-![02](https://raw.githubusercontent.com/Electroner/ModernWood/main/Images/Product/02.jpg)
-
-![03](https://raw.githubusercontent.com/Electroner/ModernWood/main/Images/Product/03.jpg)
-
-![04](https://raw.githubusercontent.com/Electroner/ModernWood/main/Images/Product/04.jpg)
-
-![05](https://raw.githubusercontent.com/Electroner/ModernWood/main/Images/Product/05.jpg)
-
-![06](https://raw.githubusercontent.com/Electroner/ModernWood/main/Images/Product/06.jpg)
-
-![07](https://raw.githubusercontent.com/Electroner/ModernWood/main/Images/Product/07.jpg)
-
-![08](https://raw.githubusercontent.com/Electroner/ModernWood/main/Images/Product/08.jpg)
-
-![09](https://raw.githubusercontent.com/Electroner/ModernWood/main/Images/Product/09.jpg)
-
-![10](https://raw.githubusercontent.com/Electroner/ModernWood/main/Images/Product/10.jpg)
-
-![11](https://raw.githubusercontent.com/Electroner/ModernWood/main/Images/Product/11.jpg)
+![KEYBOARD](Images/ModernLogo.png)
 
 ---------------------------------------------------------------------------------------------
 
-Vista Previa de la PCB:
+![01](Images/Product/01.jpg)
 
-![PLANO](https://github.com/Electroner/ModernWood/blob/main/Images/PCB/Board.png)
+![02](Images/Product/02.jpg)
+
+![03](Images/Product/03.jpg)
+
+![04](Images/Product/04.jpg)
+
+![05](Images/Product/05.jpg)
+
+![06](Images/Product/06.jpg)
+
+![07](Images/Product/07.jpg)
+
+![08](Images/Product/08.jpg)
+
+![09](Images/Product/09.jpg)
+
+![10](Images/Product/10.jpg)
+
+![11](Images/Product/11.jpg)
+
+---------------------------------------------------------------------------------------------
+
+PCB preview:
+
+![BOARD](Images/PCB/Board.png)
 
 Schematic:
 
-![PLANO](https://github.com/Electroner/ModernWood/blob/main/Images/PCB/Schematic.png)
+![SCHEMATIC](Images/PCB/Schematic.png)
 
-### Piezas (Electronica)
+### Parts (Electronics)
 
 ```plaintext
 PARTS
@@ -67,92 +69,92 @@ LEDS		| WS2812B (C114586)		| x10
 DIODE		| 1N5819W (SOD123FL)		| x96
 ```
 
-## Recursos Usados
+## Resources Used
 
--   [Alguna Investigacion y aprendizaje](https://github.com/w4ilun/pocket-keyboard)
+-   [Some research and learning](https://github.com/w4ilun/pocket-keyboard)
 
-Y varias paginas para datos concretos como funciones en eagle,ayuda con el bootloader y ejemplos de otros teclados.
+Plus several pages for specific details such as Eagle functions, help with the bootloader and examples from other keyboards.
 
--   [Ayuda con el bootloader](https://forum.arduino.cc/t/burning-bootloader-to-custom-board-atmega32u4/890015)
--   [Ayuda con el N-key](https://forum.arduino.cc/t/how-to-program-n-key-rollover-atmega32u4/938418)
+-   [Help with the bootloader](https://forum.arduino.cc/t/burning-bootloader-to-custom-board-atmega32u4/890015)
+-   [Help with N-key rollover](https://forum.arduino.cc/t/how-to-program-n-key-rollover-atmega32u4/938418)
 
-## Software Usado
+## Software Used
 
--   [Editor de Layaout Teclado](http://www.keyboard-layout-editor.com/)
+-   [Keyboard Layout Editor](http://www.keyboard-layout-editor.com/)
 -   [Autocad](https://www.autodesk.es/products/autocad/overview?term=1-YEAR&tab=subscription)
 -   [FreeCad](https://www.freecadweb.org/)
 -   [Eagle](https://www.autodesk.com/products/eagle/free-download)
--   [Componentes Eagle](https://componentsearchengine.com/)
--   [Produccion de la PCB](https://jlcpcb.com/)
--   [Compra de los componentes](https://lcsc.com/)
--   [Corte de metacrilato (Tienda Local)](https://ecoplasticlaser.com/)
+-   [Eagle components](https://componentsearchengine.com/)
+-   [PCB manufacturing](https://jlcpcb.com/)
+-   [Component purchasing](https://lcsc.com/)
+-   [Acrylic cutting (local shop)](https://ecoplasticlaser.com/)
 
-## Funciones
+## Features
 
-### Capa de Ctrl derecho: multimedia y macros
+### Right Ctrl layer: media and macros
 
-Manteniendo pulsado **Ctrl derecho** y pulsando otra tecla se ejecuta una acción (por USB o Bluetooth):
+Holding **Right Ctrl** and pressing another key runs an action (over USB or Bluetooth):
 
-| Tecla | Acción | Tecla | Acción | Tecla | Acción |
-|-------|--------|-------|--------|-------|--------|
-| F1 | Play / Pausa | F5 | Silenciar | F9 | Correo |
-| F2 | Stop | F6 | Volumen - | F10 | Navegador |
-| F3 | Pista anterior | F7 | Volumen + | F11 | Mi PC |
-| F4 | Pista siguiente | F8 | Calculadora | F12 | Buscar |
-| Esc | Grabar macro | ImpPant | Macro 1 | Bloq Despl / Pausa | Macro 2 / 3 |
+| Key | Action | Key | Action | Key | Action |
+|-----|--------|-----|--------|-----|--------|
+| F1 | Play / Pause | F5 | Mute | F9 | Mail |
+| F2 | Stop | F6 | Volume - | F10 | Browser |
+| F3 | Previous track | F7 | Volume + | F11 | My PC |
+| F4 | Next track | F8 | Calculator | F12 | Search |
+| Esc | Record macro | Print Screen | Macro 1 | Scroll Lock / Pause | Macro 2 / 3 |
 
-Ctrl derecho sigue funcionando como Ctrl normal con el resto de teclas (Ctrl+C, Ctrl+flechas...). Para los atajos con Ctrl + F (Ctrl+F4, Ctrl+F5...) usa el Ctrl izquierdo.
+Right Ctrl still works as a normal Ctrl with every other key (Ctrl+C, Ctrl+arrows...). For Ctrl + F shortcuts (Ctrl+F4, Ctrl+F5...) use Left Ctrl.
 
-**Macros:** `Ctrl dcho + Esc` empieza a grabar (los bordes de los indicadores de Bloq Mayús/Num se ponen rojos), se escribe lo que se quiera y `Ctrl dcho + ImpPant / Bloq Despl / Pausa` lo guarda en la macro 1 / 2 / 3. Fuera de la grabación, esas mismas combinaciones reproducen la macro. `Ctrl dcho + Esc` otra vez cancela la grabación. Las macros se guardan en el teclado.
+**Macros:** `Right Ctrl + Esc` starts recording (the borders of the Caps Lock / Num Lock indicators turn red), type whatever you want, and `Right Ctrl + Print Screen / Scroll Lock / Pause` saves it to macro 1 / 2 / 3. Outside recording, those same combinations play the macro back. `Right Ctrl + Esc` again cancels the recording. Macros are stored on the keyboard.
 
-La tecla de capa (`LAYER_KEY`) y la tabla de acciones por defecto (`DEFAULT_LAYER`) están en `ModernWood/include/Layer.h`.
+The layer key (`LAYER_KEY`) and the default action table (`DEFAULT_LAYER`) are in `ModernWood/include/Layer.h`.
 
-### Pantalla
+### Display
 
-- **Bloq Mayús / Bloq Num:** dos indicadores en la barra superior (flecha y N) que se iluminan con el estado que manda el PC.
-- **Carga:** se dibuja un rayo sobre la batería mientras está cargando (pin CHRG del TP4056).
-- **Idioma:** el menú puede mostrarse en inglés o en español (Config → Language / Idioma).
+- **Caps Lock / Num Lock:** two indicators in the top bar (arrow and N) that light up with the state sent by the PC.
+- **Charging:** a lightning bolt is drawn over the battery while it is charging (CHRG pin of the TP4056).
+- **Language:** the menu can be shown in English or Spanish (Config → Language / Idioma).
 
 ### LEDs
 
-Modos: Color, Blanco, Arcoiris, **Reactivo** (se iluminan al teclear), **Respirar** y **Batería** (de rojo a verde según la carga). "Velocidad Leds" ajusta los modos animados.
+Modes: Color, White, Rainbow, **Reactive** (light up as you type), **Breathing** and **Battery** (red to green depending on the charge). "Leds Speed" adjusts the animated modes.
 
-### Conexión
+### Connection
 
-- **USB con N-Key Rollover:** se pueden pulsar todas las teclas que se quiera a la vez. Por Bluetooth el límite sigue siendo de 6.
-- **Bluetooth:** se activa y desactiva desde el menú sin reiniciar el teclado. **Por seguridad no se guarda: el teclado siempre arranca con el Bluetooth apagado** y hay que activarlo cada vez.
-- **3 dispositivos Bluetooth:** "Dispositivo Ble" 1 / 2 / 3. Cada uno aparece como un aparato distinto ("ModernWood", "ModernWood 2", "ModernWood 3") con su propio emparejamiento.
-- **Activar Teclado:** si se desactiva, el teclado deja de enviar teclas (FN y el menú siguen funcionando).
+- **USB with N-Key Rollover:** you can press as many keys at once as you like. Over Bluetooth the limit is still 6.
+- **Bluetooth:** turned on and off from the menu without restarting the keyboard. **For security it is not saved: the keyboard always starts with Bluetooth off**, and it has to be turned on each time.
+- **3 Bluetooth devices:** "Ble Device" 1 / 2 / 3. Each one shows up as a different device ("ModernWood", "ModernWood 2", "ModernWood 3") with its own pairing.
+- **Enable Keyboard:** when disabled, the keyboard stops sending keys (FN and the menu keep working).
 
-## Compilar y flashear
+## Build and flash
 
-El proyecto es de [PlatformIO](https://platformio.org/) y está en la carpeta `ModernWood`:
-
-```
-pio run -d ModernWood             # compilar
-pio run -d ModernWood -t upload   # compilar y flashear
-```
-
-La configuración de la pantalla (TFT_eSPI, ST7735 80x160) está en los `build_flags` de `platformio.ini`, así que ya **no** hace falta modificar `User_Setup_Select.h` de la librería cuando se actualiza.
-
-**Modo actualización:** en el menú Info/Help → "Update Mode" el teclado se reinicia en modo descarga, listo para flashear por USB sin usar el botón BOOT. Para salir sin flashear, pulsa el botón RESET de la placa (el más cercano a la pantalla).
-
-**Script de flasheo (`flash.py`):** lánzalo y luego pon el teclado en "Update Mode" (o pulsa RESET). Detecta el puerto solo, reintenta si se corta y comprueba que el teclado arranca. Solo escribe la aplicación (0x10000), así que se conservan la configuración, las teclas y las macros. Necesita `pip3 install --user esptool`.
+The project uses [PlatformIO](https://platformio.org/) and lives in the `ModernWood` folder:
 
 ```
-python3 flash.py                 # firmware recién compilado (si no hay, el de ModernWood/bin)
-python3 flash.py --bin           # firmware de ModernWood/bin
-python3 flash.py ruta/firmware.bin
-python3 flash.py --restore backup_modernwood.bin   # copia completa de la flash (lo borra todo, pide confirmación)
+pio run -d ModernWood             # build
+pio run -d ModernWood -t upload   # build and flash
 ```
 
-A mano, con esptool:
+The display configuration (TFT_eSPI, ST7735 80x160) is in the `build_flags` of `platformio.ini`, so you **no longer** need to edit the library's `User_Setup_Select.h` when it gets updated.
+
+**Update mode:** in the Info/Help menu → "Update Mode" the keyboard restarts in download mode, ready to be flashed over USB without using the BOOT button. To leave without flashing, press the RESET button on the board (the one closest to the display).
+
+**Flashing script (`flash.py`):** start it, then put the keyboard in "Update Mode" (or press RESET). It finds the port by itself, retries if the connection drops and checks that the keyboard boots. It only writes the application (0x10000), so settings, keys and macros are kept. It needs `pip3 install --user esptool`.
+
+```
+python3 flash.py                 # freshly built firmware (if there is none, the one in ModernWood/bin)
+python3 flash.py --bin           # firmware from ModernWood/bin
+python3 flash.py path/firmware.bin
+python3 flash.py --restore backup_modernwood.bin   # full flash image (erases everything, asks for confirmation)
+```
+
+By hand, with esptool:
 
 ```
 python3 -m esptool --chip esp32s3 write_flash 0x10000 ModernWood/bin/firmware.bin
 ```
 
-**Linux:** ModemManager puede reiniciar el teclado al sondear su puerto serie durante el arranque. Para que lo ignore:
+**Linux:** ModemManager can reset the keyboard while probing its serial port during boot. To make it ignore the keyboard:
 
 ```
 echo 'ATTRS{idVendor}=="303a", ENV{ID_MM_DEVICE_IGNORE}="1"' | sudo tee /etc/udev/rules.d/99-espressif-no-modemmanager.rules && sudo udevadm control --reload-rules
