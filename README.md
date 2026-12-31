@@ -1,4 +1,4 @@
-# ModernWood keyboard ![Generic badge](https://img.shields.io/badge/Version-1.1-brightgreen.svg) ![Generic badge](https://img.shields.io/github/last-commit/pjtys/ModernWood)
+# ModernWood keyboard ![Generic badge](https://img.shields.io/badge/Version-1.1-brightgreen.svg) ![Generic badge](https://img.shields.io/github/last-commit/pjtys/ModernWood) [![License: CERN-OHL-S v2](https://shields.io)](https://cern-ohl.web.cern.ch/)
 
 > **Note:** this repository is a fork of [Electroner/ModernWood](https://github.com/Electroner/ModernWood), translated into English. All the design and code credit goes to the original author, [Electroner](https://github.com/Electroner). For the original Spanish version and the latest upstream changes, see the [original repository](https://github.com/Electroner/ModernWood).
 
